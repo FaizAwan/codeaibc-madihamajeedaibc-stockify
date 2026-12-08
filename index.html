@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stockify | Stock Management and Inventory Tracking Software</title>
+  <meta name="description" content="Stockify is stock management software for warehouses and businesses. Track inventory in real time, manage transfers, get low-stock alerts and reconcile physical counts.">
+  <link rel="canonical" href="https://example.com/index.html">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles/stylex.css">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Stockify | Stock Management and Inventory Tracking">
+  <meta property="og:description" content="Track inventory, warehouses and stock movements in real time. Fewer stockouts, accurate counts.">
+  <meta property="og:url" content="https://example.com/index.html">
+  <meta property="og:image" content="https://example.com/assets/stockify-logo.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Stockify | Stock Management Software">
+  <meta name="twitter:description" content="Real-time inventory tracking for warehouses and growing businesses.">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Stockify",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "description": "Stock management and warehouse inventory tracking software.",
+    "offers": {
+      "@type": "Offer",
+      "price": "6000",
+      "priceCurrency": "PKR",
+      "priceSpecification": { "@type": "UnitPriceSpecification", "billingDuration": "P1M" }
+    }
+  }
+  </script>
+
+  <style>
+    /* Home-page specific layout. Shared colours and components come from styles/stylex.css */
+    .home-hero {
+      display: grid;
+      gap: clamp(2rem, 5vw, 3.5rem);
+      align-items: center;
+      padding: clamp(2.5rem, 7vw, 5rem) 0;
+    }
+    @media (min-width: 900px) {
+      .home-hero { grid-template-columns: 1.05fr 0.95fr; }
+    }
+    .home-hero h1 {
+      font-size: clamp(2rem, 4.6vw, 3.4rem);
+      line-height: 1.12;
+      margin: 0 0 1rem;
+      letter-spacing: -0.02em;
+    }
+    .home-hero h1 em { font-style: normal; color: var(--accent); }
+    .home-hero p.lead {
+      font-size: clamp(1.02rem, 1.6vw, 1.15rem);
+      color: var(--muted);
+      max-width: 36rem;
+      margin: 0 0 1.75rem;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+    .hero-points {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem 1.25rem;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+    .hero-points li::before {
+      content: "\2713";
+      color: var(--success);
+      font-weight: 700;
+      margin-right: 0.4rem;
+    }
+
+    /* Logo: keeps the mark and wordmark aligned in header and footer */
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      text-decoration: none;
+    }
+    .logo img {
+      width: 36px;
+      height: 36px;
+      flex: 0 0 auto;
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.18));
+      transition: transform var(--t-base, 240ms) var(--ease, ease);
+    }
+    .logo:hover img { transform: rotate(-4deg) scale(1.05); }
+    .logo span { line-height: 1; }
+    .site-footer .logo img { width: 30px; height: 30px; }
+
+    /* Preview card */
+    .preview-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg, 16px);
+      box-shadow: var(--shadow-lg, 0 18px 40px rgba(15, 23, 42, 0.12));
+      padding: 1.25rem;
+    }
+    .preview-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      font-weight: 600;
+    }
+    .preview-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.6rem;
+      margin-bottom: 1rem;
+    }
+    .preview-stat {
+      background: var(--surface-muted, #f1f5f9);
+      border-radius: 12px;
+      padding: 0.75rem;
+    }
+    .preview-stat strong { display: block; font-size: 1.35rem; }
+    .preview-stat span { font-size: 0.8rem; color: var(--muted); }
+    .preview-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.65rem 0;
+      border-top: 1px solid var(--border);
+      font-size: 0.95rem;
+    }
+
+    /* Trust strip */
+    .trust-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem 2rem;
+      padding: 1.25rem 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+      border-block: 1px solid var(--border);
+    }
+
+    /* Section headings */
+    .home-section { padding: clamp(2.5rem, 6vw, 4.5rem) 0; }
+    .section-head {
+      text-align: center;
+      max-width: 42rem;
+      margin: 0 auto clamp(1.5rem, 4vw, 2.5rem);
+    }
+    .section-head h2 {
+      font-size: clamp(1.6rem, 3.2vw, 2.25rem);
+      margin: 0 0 0.6rem;
+      letter-spacing: -0.01em;
+    }
+    .section-head p { color: var(--muted); margin: 0; }
+
+    /* Feature and step cards */
+    .card-grid {
+      display: grid;
+      gap: 1.25rem;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    }
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg, 16px);
+      padding: 1.5rem;
+    }
+    .info-card .icon-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: var(--primary-soft, #e6f4f3);
+      color: var(--primary);
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+    .info-card h3 { margin: 0 0 0.5rem; font-size: 1.1rem; }
+    .info-card p { margin: 0; color: var(--muted); font-size: 0.97rem; }
+
+    .step-number {
+      display: inline-grid;
+      place-items: center;
+      width: 2rem;
+      height: 2rem;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+
+    /* Pricing teaser */
+    .price-band {
+      display: grid;
+      gap: 1.5rem;
+      align-items: center;
+      background: var(--primary);
+      color: #fff;
+      border-radius: var(--radius-lg, 16px);
+      padding: clamp(1.5rem, 4vw, 2.5rem);
+    }
+    @media (min-width: 800px) {
+      .price-band { grid-template-columns: 1.4fr 1fr; }
+    }
+    .price-band h2 { margin: 0 0 0.5rem; font-size: clamp(1.5rem, 3vw, 2rem); }
+    .price-band p { margin: 0; opacity: 0.92; }
+    .price-amount {
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      font-weight: 800;
+      line-height: 1;
+    }
+    .price-amount small { font-size: 1rem; font-weight: 500; opacity: 0.85; }
+    .price-band .btn { margin-top: 1rem; }
+
+    .final-cta { text-align: center; padding-bottom: clamp(3rem, 7vw, 5rem); }
+    .final-cta h2 { font-size: clamp(1.6rem, 3.2vw, 2.25rem); margin: 0 0 0.6rem; }
+    .final-cta p { color: var(--muted); margin: 0 0 1.5rem; }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="logo" href="index.html" aria-label="Stockify home">
+        <img src="assets/stockify-logo.svg" alt="" width="36" height="36">
+        <span>Stock<em>ify</em></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Main navigation">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="about.html">About</a>
+        <a href="features.html">Features</a>
+        <a href="services.html">Services</a>
+        <a href="contact.html">Contact Us</a>
+        <div class="nav-actions">
+          <a class="btn btn-ghost" href="login.html">Login</a>
+          <a class="btn btn-primary" href="signup.html">Sign up</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- Hero -->
+    <section class="container home-hero" aria-labelledby="hero-title">
+      <div>
+        <h1 id="hero-title">Know exactly what is in <em>every warehouse</em>, every day.</h1>
+        <p class="lead">Stockify tracks items, stock in and out, transfers and physical counts in one place. Get low-stock alerts before you run out and reports you can print in seconds.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary btn-lg" href="signup.html">Start free setup</a>
+          <a class="btn btn-outline btn-lg" href="features.html">See all features</a>
+        </div>
+        <ul class="hero-points">
+          <li>Real-time stock levels</li>
+          <li>Multi-warehouse support</li>
+          <li>Printable stock reports</li>
+        </ul>
+      </div>
+
+      <aside class="preview-card" aria-label="Example stock dashboard">
+        <div class="preview-head">
+          <span>Stock overview</span>
+          <span class="badge badge-success">Live</span>
+        </div>
+        <div class="preview-stats">
+          <div class="preview-stat"><strong>1,248</strong><span>Items</span></div>
+          <div class="preview-stat"><strong>6</strong><span>Warehouses</span></div>
+          <div class="preview-stat"><strong>12</strong><span>Low stock</span></div>
+        </div>
+        <div class="preview-row"><span>Cement 50kg</span><span class="badge badge-success">In stock</span></div>
+        <div class="preview-row"><span>PVC pipe 1in</span><span class="badge badge-warning">Low stock</span></div>
+        <div class="preview-row"><span>Steel rod 12mm</span><span class="badge badge-danger">Out of stock</span></div>
+      </aside>
+    </section>
+
+    <!-- Trust strip -->
+    <section class="container" aria-label="Key benefits">
+      <div class="trust-strip">
+        <span>Accurate stock counts</span>
+        <span>Fewer stockouts</span>
+        <span>Secure, tenant-separated data</span>
+        <span>Works on mobile</span>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="container home-section" aria-labelledby="features-title">
+      <div class="section-head">
+        <h2 id="features-title">Everything you need to run your stock</h2>
+        <p>Built for store managers and storekeepers who need fast, reliable inventory data.</p>
+      </div>
+      <div class="card-grid">
+        <article class="info-card">
+          <div class="icon-badge" aria-hidden="true">IN</div>
+          <h3>Stock in and out</h3>
+          <p>Record receipts from suppliers and issues to customers or sites with a clear audit trail.</p>
+        </article>
+        <article class="info-card">
+          <div class="icon-badge" aria-hidden="true">TR</div>
+          <h3>Warehouse transfers</h3>
+          <p>Move goods between warehouses and keep both locations accurate at the same moment.</p>
+        </article>
+        <article class="info-card">
+          <div class="icon-badge" aria-hidden="true">AL</div>
+          <h3>Low-stock alerts</h3>
+          <p>Set minimum levels for each item and see what needs reordering before it runs out.</p>
+        </article>
+        <article class="info-card">
+          <div class="icon-badge" aria-hidden="true">CT</div>
+          <h3>Physical count matching</h3>
+          <p>Compare counted quantities with system stock and post adjustments for any difference.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="container home-section" aria-labelledby="steps-title">
+      <div class="section-head">
+        <h2 id="steps-title">Get started in three steps</h2>
+        <p>Set up your business in minutes and start tracking stock the same day.</p>
+      </div>
+      <div class="card-grid">
+        <article class="info-card">
+          <span class="step-number" aria-hidden="true">1</span>
+          <h3>Create your account</h3>
+          <p>Sign up, add your business and invite your storekeepers with their own logins.</p>
+        </article>
+        <article class="info-card">
+          <span class="step-number" aria-hidden="true">2</span>
+          <h3>Add items and warehouses</h3>
+          <p>Import your items, suppliers and locations, then set reorder levels for each one.</p>
+        </article>
+        <article class="info-card">
+          <span class="step-number" aria-hidden="true">3</span>
+          <h3>Track and report</h3>
+          <p>Record movements, run counts and print stock reports whenever you need them.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Pricing teaser -->
+    <section class="container home-section" aria-labelledby="pricing-title">
+      <div class="price-band">
+        <div>
+          <h2 id="pricing-title">One simple plan for your whole business</h2>
+          <p>Unlimited items, warehouses and users. Pay online with JazzCash, EasyPaisa, card or bank transfer.</p>
+          <a class="btn btn-light" href="signup.html">Sign up now</a>
+        </div>
+        <div>
+          <div class="price-amount">PKR 6,000 <small>/ month</small></div>
+          <p>Cancel anytime. Your data stays protected.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="container final-cta" aria-labelledby="cta-title">
+      <h2 id="cta-title">Ready to stop guessing your stock?</h2>
+      <p>Join Stockify and see accurate inventory across all your warehouses.</p>
+      <div class="cta-row" style="justify-content:center">
+        <a class="btn btn-primary btn-lg" href="signup.html">Create your account</a>
+        <a class="btn btn-outline btn-lg" href="contact.html">Talk to us</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a class="logo" href="index.html" aria-label="Stockify home">
+          <img src="assets/stockify-logo.svg" alt="" width="30" height="30">
+          <span>Stock<em>ify</em></span>
+        </a>
+        <p>Stock management and warehouse inventory software.</p>
+      </div>
+      <nav aria-label="Footer navigation">
+        <a href="about.html">About</a>
+        <a href="features.html">Features</a>
+        <a href="services.html">Services</a>
+        <a href="contact.html">Contact Us</a>
+      </nav>
+      <nav aria-label="Account navigation">
+        <a href="login.html">Login</a>
+        <a href="signup.html">Sign up</a>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
+      <small>&copy; <span id="year"></span> Stockify. All rights reserved.</small>
+    </div>
+  </footer>
+
+  <script src="js/common.js"></script>
+  <script src="js/public.js"></script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
