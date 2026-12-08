@@ -1,18 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Stockify logo">
-  <defs>
-    <linearGradient id="sxGrad" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#14b8a6"/>
-      <stop offset="1" stop-color="#0f766e"/>
-    </linearGradient>
-  </defs>
-  <!-- Rounded tile -->
-  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#sxGrad)"/>
-  <!-- Stacked warehouse boxes -->
-  <g fill="#ffffff">
-    <rect x="14" y="36" width="36" height="8" rx="2"/>
-    <rect x="18" y="26" width="28" height="8" rx="2" fill-opacity="0.9"/>
-    <rect x="22" y="16" width="20" height="8" rx="2" fill-opacity="0.8"/>
-  </g>
-  <!-- Orange accent dot (in-stock indicator) -->
-  <circle cx="48" cy="18" r="5" fill="#f97316" stroke="#ffffff" stroke-width="2"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="48" viewBox="0 0 220 48" role="img" aria-label="Stockify logo">
+  <rect x="0" y="4" width="40" height="40" rx="10" fill="#0f766e"/>
+  <path d="M12 16h16v4H12zM12 23h16v4H12zM12 30h10v4H12z" fill="#ffffff"/>
+  <circle cx="34" cy="30" r="5" fill="#f59e0b"/>
+  <text x="52" y="32" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="700" fill="#0f172a">Stockify</text>
 </svg>
